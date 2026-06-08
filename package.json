@@ -1,0 +1,10 @@
+{
+  "name": "agentic-playground",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Target repo for the Tasca de-Electron execution spike (SC1-7).",
+  "scripts": {
+    "test": "node --test \"src/**/*.test.ts\""
+  }
+}
