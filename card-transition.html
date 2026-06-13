@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Card transition animation demo</title>
+  <link rel="stylesheet" href="card-transition.css" />
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding: 48px;
+      background: #f1f5f9;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <article class="card" tabindex="0">
+    <div class="card__media"></div>
+    <div class="card__body">
+      <h3 class="card__title">Smooth entrance</h3>
+      <p class="card__text">Cards rise into view with a staggered fade-and-scale animation.</p>
+      <div class="card__action">Learn more &rarr;</div>
+    </div>
+  </article>
+
+  <article class="card" tabindex="0">
+    <div class="card__media"></div>
+    <div class="card__body">
+      <h3 class="card__title">Hover to lift</h3>
+      <p class="card__text">Hovering or focusing lifts the card and reveals a hidden action.</p>
+      <div class="card__action">Learn more &rarr;</div>
+    </div>
+  </article>
+
+  <article class="card" tabindex="0">
+    <div class="card__media"></div>
+    <div class="card__body">
+      <h3 class="card__title">Accessible motion</h3>
+      <p class="card__text">Animations respect the user's reduced-motion preference.</p>
+      <div class="card__action">Learn more &rarr;</div>
+    </div>
+  </article>
+</body>
+</html>

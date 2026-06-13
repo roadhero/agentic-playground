@@ -1,0 +1,151 @@
+/*
+ * card-transition.css
+ * A reusable UI card component with smooth CSS transition animations.
+ *
+ * Usage:
+ *   <div class="card">
+ *     <div class="card__media"></div>
+ *     <div class="card__body">...</div>
+ *   </div>
+ *
+ * The card animates into view on load and reacts to hover/focus with
+ * GPU-friendly transforms (transform + opacity only) so the motion stays
+ * at 60fps. Motion is disabled for users who prefer reduced motion.
+ */
+
+:root {
+  --card-bg: #ffffff;
+  --card-fg: #1f2933;
+  --card-muted: #62748a;
+  --card-accent: #3b82f6;
+  --card-radius: 14px;
+  --card-shadow: 0 1px 3px rgba(16, 24, 40, 0.1), 0 1px 2px rgba(16, 24, 40, 0.06);
+  --card-shadow-hover: 0 18px 40px rgba(16, 24, 40, 0.18);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration: 320ms;
+}
+
+/* --- Entrance animation ------------------------------------------------- */
+
+@keyframes card-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* --- Component --------------------------------------------------------- */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 280px;
+  background: var(--card-bg);
+  color: var(--card-fg);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  cursor: pointer;
+
+  /* Entrance */
+  animation: card-rise var(--duration) var(--ease-out) both;
+
+  /* Interactive transition: only animate cheap, composited properties. */
+  transition:
+    transform var(--duration) var(--ease-out),
+    box-shadow var(--duration) var(--ease-out);
+  will-change: transform;
+}
+
+/* Stagger entrance when several cards share a container. */
+.card:nth-child(1) { animation-delay: 0ms; }
+.card:nth-child(2) { animation-delay: 80ms; }
+.card:nth-child(3) { animation-delay: 160ms; }
+.card:nth-child(4) { animation-delay: 240ms; }
+
+.card:hover,
+.card:focus-visible {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: var(--card-shadow-hover);
+  outline: none;
+}
+
+.card:active {
+  transform: translateY(-2px) scale(0.99);
+  transition-duration: 120ms;
+}
+
+.card:focus-visible {
+  box-shadow: var(--card-shadow-hover), 0 0 0 3px rgba(59, 130, 246, 0.4);
+}
+
+/* --- Media ------------------------------------------------------------- */
+
+.card__media {
+  height: 140px;
+  background: linear-gradient(135deg, var(--card-accent), #8b5cf6);
+  transition: transform var(--duration) var(--ease-out);
+}
+
+.card:hover .card__media,
+.card:focus-visible .card__media {
+  transform: scale(1.06);
+}
+
+/* --- Body -------------------------------------------------------------- */
+
+.card__body {
+  padding: 18px 20px 22px;
+}
+
+.card__title {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.card__text {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--card-muted);
+}
+
+/* Reveal a hidden action row as the card lifts. */
+.card__action {
+  margin-top: 14px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--card-accent);
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity var(--duration) var(--ease-out),
+    transform var(--duration) var(--ease-out);
+}
+
+.card:hover .card__action,
+.card:focus-visible .card__action {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- Accessibility ----------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card__media,
+  .card__action {
+    animation: none;
+    transition: none;
+  }
+
+  .card:hover,
+  .card:focus-visible {
+    transform: none;
+  }
+}
